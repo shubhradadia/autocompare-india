@@ -1,0 +1,35 @@
+<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="carGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#8B4513;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#654321;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="300" height="200" fill="#f5f5f5"/>
+  
+  <!-- Car body -->
+  <ellipse cx="150" cy="120" rx="90" ry="35" fill="url(#carGradient)"/>
+  
+  <!-- Car top -->
+  <rect x="90" y="70" width="120" height="40" rx="10" fill="#654321"/>
+  
+  <!-- Windshield -->
+  <rect x="95" y="75" width="50" height="30" fill="#87CEEB" opacity="0.6"/>
+  
+  <!-- Rear window -->
+  <rect x="155" y="75" width="40" height="30" fill="#87CEEB" opacity="0.6"/>
+  
+  <!-- Wheels -->
+  <circle cx="100" cy="160" r="15" fill="#333"/>
+  <circle cx="200" cy="160" r="15" fill="#333"/>
+  
+  <!-- Wheel centers -->
+  <circle cx="100" cy="160" r="5" fill="#888"/>
+  <circle cx="200" cy="160" r="5" fill="#888"/>
+  
+  <!-- Headlights -->
+  <circle cx="140" cy="118" r="4" fill="#FFD700"/>
+  <circle cx="160" cy="118" r="4" fill="#FFD700"/>
+</svg>

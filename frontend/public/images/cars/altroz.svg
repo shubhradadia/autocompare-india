@@ -1,0 +1,18 @@
+<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+  <rect width="600" height="400" fill="#06A77D"/>
+  <rect y="280" width="600" height="120" fill="#666"/>
+  <line x1="0" y1="320" x2="600" y2="320" stroke="#FFD700" stroke-width="3" stroke-dasharray="20,20"/>
+  <rect width="600" height="280" fill="#87CEEB"/>
+  <circle cx="550" cy="60" r="40" fill="#FFD700"/>
+  <rect x="160" y="175" width="280" height="110" rx="15" fill="#00AA77"/>
+  <path d="M 180 175 L 420 175 L 400 140 L 200 140 Z" fill="#00CC88"/>
+  <rect x="210" y="125" width="70" height="45" rx="5" fill="#87CEEB" opacity="0.6"/>
+  <rect x="320" y="125" width="70" height="45" rx="5" fill="#87CEEB" opacity="0.6"/>
+  <circle cx="225" cy="300" r="33" fill="#222"/>
+  <circle cx="375" cy="300" r="33" fill="#222"/>
+  <circle cx="225" cy="300" r="24" fill="#555"/>
+  <circle cx="375" cy="300" r="24" fill="#555"/>
+  <circle cx="170" cy="215" r="12" fill="#FFD700"/>
+  <circle cx="182" cy="215" r="12" fill="#FFD700"/>
+  <text x="300" y="380" font-size="32" font-weight="bold" text-anchor="middle" fill="white">Tata Altroz</text>
+</svg>

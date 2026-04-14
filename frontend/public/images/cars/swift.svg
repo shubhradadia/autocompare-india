@@ -1,0 +1,40 @@
+<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="600" height="400" fill="#FF6B35"/>
+  
+  <!-- Road -->
+  <rect y="280" width="600" height="120" fill="#666"/>
+  <line x1="0" y1="320" x2="600" y2="320" stroke="#FFD700" stroke-width="3" stroke-dasharray="20,20"/>
+  
+  <!-- Sky -->
+  <rect width="600" height="280" fill="#87CEEB"/>
+  <circle cx="550" cy="60" r="40" fill="#FFD700"/>
+  
+  <!-- Car Body -->
+  <rect x="150" y="180" width="300" height="120" rx="20" fill="#003DA5" opacity="0.9"/>
+  
+  <!-- Car Top -->
+  <ellipse cx="300" cy="180" rx="120" ry="50" fill="#005BC7"/>
+  
+  <!-- Windows -->
+  <rect x="200" y="160" width="80" height="50" rx="5" fill="#87CEEB" opacity="0.6"/>
+  <rect x="320" y="160" width="80" height="50" rx="5" fill="#87CEEB" opacity="0.6"/>
+  
+  <!-- Wheels -->
+  <circle cx="220" cy="300" r="35" fill="#222"/>
+  <circle cx="380" cy="300" r="35" fill="#222"/>
+  
+  <!-- Wheel Rims -->
+  <circle cx="220" cy="300" r="25" fill="#555"/>
+  <circle cx="380" cy="300" r="25" fill="#555"/>
+  
+  <!-- Door Line -->
+  <line x1="300" y1="200" x2="300" y2="290" stroke="#666" stroke-width="2"/>
+  
+  <!-- Headlights -->
+  <circle cx="160" cy="220" r="15" fill="#FFD700"/>
+  <circle cx="170" cy="220" r="15" fill="#FFD700"/>
+  
+  <!-- Text -->
+  <text x="300" y="380" font-size="32" font-weight="bold" text-anchor="middle" fill="white">Maruti Swift</text>
+</svg>

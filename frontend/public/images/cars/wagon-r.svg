@@ -1,0 +1,18 @@
+<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+  <rect width="600" height="400" fill="#D62828"/>
+  <rect y="280" width="600" height="120" fill="#666"/>
+  <line x1="0" y1="320" x2="600" y2="320" stroke="#FFD700" stroke-width="3" stroke-dasharray="20,20"/>
+  <rect width="600" height="280" fill="#87CEEB"/>
+  <circle cx="550" cy="60" r="40" fill="#FFD700"/>
+  <rect x="155" y="140" width="290" height="150" rx="15" fill="#CC0000"/>
+  <rect x="175" y="120" width="250" height="50" rx="10" fill="#FF3333"/>
+  <rect x="210" y="100" width="70" height="50" rx="5" fill="#87CEEB" opacity="0.6"/>
+  <rect x="320" y="100" width="70" height="50" rx="5" fill="#87CEEB" opacity="0.6"/>
+  <circle cx="220" cy="300" r="35" fill="#222"/>
+  <circle cx="380" cy="300" r="35" fill="#222"/>
+  <circle cx="220" cy="300" r="25" fill="#555"/>
+  <circle cx="380" cy="300" r="25" fill="#555"/>
+  <circle cx="165" cy="200" r="13" fill="#FFD700"/>
+  <circle cx="178" cy="200" r="13" fill="#FFD700"/>
+  <text x="300" y="380" font-size="32" font-weight="bold" text-anchor="middle" fill="white">Maruti Wagon R</text>
+</svg>

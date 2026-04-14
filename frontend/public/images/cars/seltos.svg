@@ -1,0 +1,18 @@
+<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+  <rect width="600" height="400" fill="#FF6B35"/>
+  <rect y="280" width="600" height="120" fill="#666"/>
+  <line x1="0" y1="320" x2="600" y2="320" stroke="#FFD700" stroke-width="3" stroke-dasharray="20,20"/>
+  <rect width="600" height="280" fill="#87CEEB"/>
+  <circle cx="550" cy="60" r="40" fill="#FFD700"/>
+  <rect x="125" y="155" width="350" height="145" rx="18" fill="#FF5500"/>
+  <path d="M 145 155 L 455 155 L 435 115 L 165 115 Z" fill="#FF7733"/>
+  <rect x="185" y="100" width="75" height="55" rx="5" fill="#87CEEB" opacity="0.6"/>
+  <rect x="340" y="100" width="75" height="55" rx="5" fill="#87CEEB" opacity="0.6"/>
+  <circle cx="205" cy="300" r="38" fill="#222"/>
+  <circle cx="395" cy="300" r="38" fill="#222"/>
+  <circle cx="205" cy="300" r="27" fill="#555"/>
+  <circle cx="395" cy="300" r="27" fill="#555"/>
+  <circle cx="145" cy="195" r="14" fill="#FFD700"/>
+  <circle cx="160" cy="195" r="14" fill="#FFD700"/>
+  <text x="300" y="380" font-size="32" font-weight="bold" text-anchor="middle" fill="white">Kia Seltos</text>
+</svg>
