@@ -26,10 +26,32 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.static('public'));
 
 // Routes
+console.log('[SERVER] Registering routes...');
 app.use('/api/auth', authRoutes);
 app.use('/api/cars', carRoutes);
+console.log('[SERVER] Car routes registered. Checking upload-images route...');
 app.use('/api/compare', comparisonRoutes);
 app.use('/api/admin', adminRoutes);
+
+// Log all registered routes for debugging
+app.use((req, res, next) => {
+  if (req.path === '/debug-routes' && req.query.key === 'debug123') {
+    const routes = [];
+    app._router.stack.forEach(middleware => {
+      if (middleware.route) {
+        routes.push(middleware.route);
+      } else if (middleware.name === 'router') {
+        middleware.handle.stack.forEach(handler => {
+          if (handler.route) {
+            routes.push(handler.route);
+          }
+        });
+      }
+    });
+    return res.json({ routes: routes.map(r => ({ path: r.path, methods: Object.keys(r.methods) })) });
+  }
+  next();
+});
 
 // Health check
 app.get('/api/health', (req, res) => {

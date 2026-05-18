@@ -25,6 +25,11 @@ const Compare = () => {
       return;
     }
 
+    if (selectedCars.length > 3) {
+      toast.error('Maximum 3 cars can be compared at once');
+      return;
+    }
+
     try {
       setLoading(true);
       const carIds = selectedCars.map((car) => car._id);

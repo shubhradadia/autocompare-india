@@ -203,3 +203,109 @@ exports.getBrands = async (req, res, next) => {
     next(error);
   }
 };
+
+// Upload car images (Admin only)
+exports.uploadImages = async (req, res, next) => {
+  try {
+    if (!req.files || req.files.length === 0) {
+      return res.status(400).json({
+        success: false,
+        message: 'No files uploaded',
+      });
+    }
+
+    // Get image paths relative to public folder
+    const imagePaths = req.files.map(file => `/images/cars/${file.filename}`);
+
+    res.status(200).json({
+      success: true,
+      message: 'Images uploaded successfully',
+      data: imagePaths,
+    });
+  } catch (error) {
+    // Clean up uploaded files if error occurs
+    if (req.files && req.files.length > 0) {
+      const fs = require('fs');
+      const path = require('path');
+      req.files.forEach(file => {
+        const filePath = path.join(__dirname, '../public/images/cars', file.filename);
+        if (fs.existsSync(filePath)) {
+          fs.unlinkSync(filePath);
+        }
+      });
+    }
+    next(error);
+  }
+};
+
+// Upload base64 images (Admin only) - Alternative endpoint
+exports.uploadBase64Images = async (req, res, next) => {
+  try {
+    const { images } = req.body;
+
+    if (!images || !Array.isArray(images) || images.length === 0) {
+      return res.status(400).json({
+        success: false,
+        message: 'No images provided. Send array of { data: base64, filename: name }',
+      });
+    }
+
+    const fs = require('fs');
+    const path = require('path');
+    const imagesDir = path.join(__dirname, '../public/images/cars');
+
+    // Ensure directory exists
+    if (!fs.existsSync(imagesDir)) {
+      fs.mkdirSync(imagesDir, { recursive: true });
+    }
+
+    const uploadedPaths = [];
+
+    for (const image of images) {
+      try {
+        const { data, filename } = image;
+
+        if (!data || !filename) {
+          continue;
+        }
+
+        // Validate filename
+        if (filename.includes('..') || filename.includes('/')) {
+          continue;
+        }
+
+        // Remove data URL prefix if present
+        const base64Data = data.replace(/^data:image\/\w+;base64,/, '');
+
+        // Generate unique filename
+        const ext = path.extname(filename);
+        const uniqueFilename = `${Date.now()}-${Math.random().toString(36).substr(2, 9)}${ext}`;
+        const filePath = path.join(imagesDir, uniqueFilename);
+
+        // Convert base64 to buffer and save
+        const buffer = Buffer.from(base64Data, 'base64');
+        fs.writeFileSync(filePath, buffer);
+
+        uploadedPaths.push(`/images/cars/${uniqueFilename}`);
+      } catch (err) {
+        console.error('Error processing image:', err.message);
+      }
+    }
+
+    if (uploadedPaths.length === 0) {
+      return res.status(400).json({
+        success: false,
+        message: 'Failed to upload any images',
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      message: 'Images uploaded successfully',
+      data: uploadedPaths,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import { X, Upload, Image as ImageIcon } from 'lucide-react';
 import apiClient from '../utils/apiClient';
 import toast from 'react-hot-toast';
 
@@ -26,6 +27,10 @@ const CarForm = () => {
   });
 
   const [loading, setLoading] = useState(false);
+  const [selectedFiles, setSelectedFiles] = useState([]);
+  const [imagePreviews, setImagePreviews] = useState([]);
+  const [uploadedImages, setUploadedImages] = useState([]);
+  const [uploadingImages, setUploadingImages] = useState(false);
 
   useEffect(() => {
     if (isEditMode) {
@@ -43,6 +48,7 @@ const CarForm = () => {
         pros: car.pros?.join(', ') || '',
         cons: car.cons?.join(', ') || '',
       });
+      setUploadedImages(car.images || []);
     } catch (error) {
       console.error('Error fetching car:', error);
       toast.error('Failed to load car details');
@@ -54,11 +60,106 @@ const CarForm = () => {
     setFormData({ ...formData, [name]: value });
   };
 
+  const handleImageSelect = (e) => {
+    const files = Array.from(e.target.files || []);
+
+    // Validate files
+    const validFiles = [];
+    const previews = [];
+
+    files.forEach((file) => {
+      // Check file type
+      if (!['image/jpeg', 'image/jpg', 'image/png'].includes(file.type)) {
+        toast.error(`${file.name} - Only JPG and PNG files are allowed`);
+        return;
+      }
+
+      // Check file size (5MB)
+      if (file.size > 5 * 1024 * 1024) {
+        toast.error(`${file.name} - File size must be less than 5MB`);
+        return;
+      }
+
+      validFiles.push(file);
+
+      // Create preview URL
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        previews.push({
+          id: Math.random(),
+          url: reader.result,
+          name: file.name,
+        });
+        if (previews.length === validFiles.length) {
+          setImagePreviews((prev) => [...prev, ...previews]);
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    setSelectedFiles((prev) => [...prev, ...validFiles]);
+    e.target.value = ''; // Reset input
+  };
+
+  const handleRemovePreview = (id) => {
+    setImagePreviews((prev) => prev.filter((img) => img.id !== id));
+    setSelectedFiles((prev) => {
+      const newFiles = [...prev];
+      newFiles.splice(id, 1);
+      return newFiles;
+    });
+  };
+
+  const handleRemoveUploadedImage = (index) => {
+    setUploadedImages((prev) => prev.filter((_, i) => i !== index));
+  };
+
+  const uploadImagesToServer = async () => {
+    if (selectedFiles.length === 0) {
+      return uploadedImages; // Return existing images if no new files
+    }
+
+    try {
+      setUploadingImages(true);
+      const formDataToSend = new FormData();
+
+      selectedFiles.forEach((file) => {
+        formDataToSend.append('files', file);
+      });
+
+      const response = await apiClient.post('/cars/upload-images', formDataToSend, {
+        headers: {
+          'Content-Type': undefined,
+        },
+      });
+
+      const newImages = response.data.data || [];
+      setUploadedImages((prev) => [...prev, ...newImages]);
+      setSelectedFiles([]);
+      setImagePreviews([]);
+      toast.success('Images uploaded successfully');
+
+      return [...uploadedImages, ...newImages];
+    } catch (error) {
+      console.error('Error uploading images:', error);
+      toast.error(error.response?.data?.message || 'Failed to upload images');
+      throw error;
+    } finally {
+      setUploadingImages(false);
+    }
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
 
     try {
+      // Upload images first if any new files
+      let finalImages = uploadedImages;
+      if (selectedFiles.length > 0) {
+        finalImages = await uploadImagesToServer();
+      }
+
       const submitData = {
         ...formData,
         price: parseInt(formData.price),
@@ -76,6 +177,7 @@ const CarForm = () => {
           .split(',')
           .map((c) => c.trim())
           .filter((c) => c),
+        images: finalImages,
       };
 
       if (isEditMode) {
@@ -337,19 +439,115 @@ const CarForm = () => {
               ></textarea>
             </div>
 
+            {/* Car Images */}
+            <div className="mt-8 p-6 bg-blue-50 rounded-lg border border-blue-200">
+              <div className="flex items-center gap-2 mb-4">
+                <ImageIcon className="text-blue-600" size={24} />
+                <h3 className="text-xl font-bold text-secondary">Car Images</h3>
+              </div>
+
+              {/* File Input */}
+              <div className="mb-6">
+                <label className="block text-sm font-semibold text-gray-700 mb-3">
+                  Upload Images (JPG, PNG - Max 5MB each, up to 5 images)
+                </label>
+                <div className="relative border-2 border-dashed border-blue-300 rounded-lg p-6 hover:bg-blue-100 transition cursor-pointer">
+                  <input
+                    type="file"
+                    multiple
+                    accept=".jpg,.jpeg,.png"
+                    onChange={handleImageSelect}
+                    disabled={uploadingImages}
+                    className="absolute inset-0 w-full h-full opacity-0 cursor-pointer disabled:cursor-not-allowed"
+                  />
+                  <div className="text-center">
+                    <Upload className="mx-auto text-blue-600 mb-2" size={32} />
+                    <p className="text-gray-700 font-semibold">
+                      Click to select or drag and drop images
+                    </p>
+                    <p className="text-sm text-gray-600">JPG, PNG files up to 5MB</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Uploaded Images */}
+              {uploadedImages.length > 0 && (
+                <div className="mb-6">
+                  <h4 className="font-semibold text-gray-700 mb-3">Uploaded Images</h4>
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    {uploadedImages.map((image, index) => (
+                      <div key={index} className="relative group">
+                        <img
+                          src={`http://localhost:5000${image}`}
+                          alt="Uploaded car"
+                          className="w-full h-24 object-cover rounded-lg"
+                          onError={(e) => {
+                            e.target.src = '/images/cars/car-placeholder.svg';
+                          }}
+                        />
+                        <button
+                          type="button"
+                          onClick={() => handleRemoveUploadedImage(index)}
+                          className="absolute top-1 right-1 bg-red-500 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition"
+                          title="Remove image"
+                        >
+                          <X size={16} />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Preview Images */}
+              {imagePreviews.length > 0 && (
+                <div>
+                  <h4 className="font-semibold text-gray-700 mb-3">
+                    Preview ({imagePreviews.length} new)
+                    {uploadingImages && <span className="text-xs text-blue-600 ml-2">Uploading...</span>}
+                  </h4>
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    {imagePreviews.map((preview) => (
+                      <div key={preview.id} className="relative group">
+                        <img
+                          src={preview.url}
+                          alt="Preview"
+                          className="w-full h-24 object-cover rounded-lg"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => handleRemovePreview(preview.id)}
+                          disabled={uploadingImages}
+                          className="absolute top-1 right-1 bg-red-500 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition disabled:opacity-50"
+                          title="Remove preview"
+                        >
+                          <X size={16} />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {uploadedImages.length === 0 && imagePreviews.length === 0 && (
+                <p className="text-gray-600 text-sm italic">No images selected yet</p>
+              )}
+            </div>
+
             {/* Buttons */}
             <div className="flex gap-4 mt-8">
               <button
                 type="submit"
-                disabled={loading}
+                disabled={loading || uploadingImages}
                 className="btn-primary disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {loading ? 'Saving...' : isEditMode ? 'Update Car' : 'Add Car'}
+                {loading ? 'Saving...' : uploadingImages ? 'Uploading Images...' : isEditMode ? 'Update Car' : 'Add Car'}
               </button>
               <button
                 type="button"
                 onClick={() => navigate('/admin/cars')}
-                className="btn-outline"
+                disabled={loading || uploadingImages}
+                className="btn-outline disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 Cancel
               </button>

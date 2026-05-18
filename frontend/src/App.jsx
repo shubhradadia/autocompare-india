@@ -13,6 +13,8 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import AdminDashboard from './pages/AdminDashboard';
 import CarForm from './pages/CarForm';
+import AdminCarManagement from './pages/AdminCarManagement';
+import AdminUserManagement from './pages/AdminUserManagement';
 
 import './styles/index.css';
 
@@ -60,6 +62,22 @@ function App() {
           element={
             <ProtectedRoute requireAdmin={true}>
               <CarForm />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/cars"
+          element={
+            <ProtectedRoute requireAdmin={true}>
+              <AdminCarManagement />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/users"
+          element={
+            <ProtectedRoute requireAdmin={true}>
+              <AdminUserManagement />
             </ProtectedRoute>
           }
         />

@@ -8,8 +8,13 @@ export const CompareProvider = ({ children }) => {
 
   const addCar = (car) => {
     if (!selectedCars.find((c) => c._id === car._id)) {
-      setSelectedCars([...selectedCars, car]);
+      if (selectedCars.length < 3) {
+        setSelectedCars([...selectedCars, car]);
+        return true;
+      }
+      return false;
     }
+    return true;
   };
 
   const removeCar = (carId) => {
@@ -32,6 +37,7 @@ export const CompareProvider = ({ children }) => {
     clearSelection,
     saveComparison,
     canCompare: selectedCars.length >= 2,
+    isMaxCapacity: selectedCars.length >= 3,
   };
 
   return (

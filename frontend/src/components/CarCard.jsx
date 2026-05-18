@@ -1,15 +1,21 @@
 import React from 'react';
 import { Heart, Star, Zap } from 'lucide-react';
 import { useCompare } from '../context/CompareContext';
+import toast from 'react-hot-toast';
 
 const CarCard = ({ car, onSelect }) => {
-  const { selectedCars, addCar, removeCar } = useCompare();
+  const { selectedCars, addCar, removeCar, isMaxCapacity } = useCompare();
   const isSelected = selectedCars.some((c) => c._id === car._id);
+  const canAddMore = !isMaxCapacity || isSelected;
 
   const handleCompareToggle = () => {
     if (isSelected) {
       removeCar(car._id);
     } else {
+      if (isMaxCapacity) {
+        toast.error('Maximum 3 cars can be compared. Please remove a car first.');
+        return;
+      }
       addCar(car);
     }
   };
@@ -98,10 +104,14 @@ const CarCard = ({ car, onSelect }) => {
           </button>
           <button
             onClick={handleCompareToggle}
+            disabled={!canAddMore}
+            title={!canAddMore ? 'Maximum 3 cars can be compared' : ''}
             className={`flex-1 px-4 py-2 font-semibold rounded-lg transition-colors text-sm ${
               isSelected
                 ? 'bg-primary text-white'
-                : 'border-2 border-primary text-primary hover:bg-primary hover:text-white'
+                : canAddMore
+                ? 'border-2 border-primary text-primary hover:bg-primary hover:text-white'
+                : 'border-2 border-gray-300 text-gray-400 cursor-not-allowed'
             }`}
           >
             {isSelected ? 'Added' : 'Add'}
